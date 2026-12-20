@@ -1,10 +1,10 @@
 import { Analytics } from '@vercel/analytics/next'
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
+import { Cormorant_Garamond, Noto_Sans_Arabic } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 const cormorant = Cormorant_Garamond({ subsets: ['latin'], variable: '--font-cormorant', weight: ['400', '500', '600'], style: ['normal', 'italic'], display: 'swap' })
-const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', display: 'swap' })
+const dmSans = Noto_Sans_Arabic({ subsets: ['arabic', 'latin'], variable: '--font-dm-sans', weight: ['400', '500', '600', '700'], display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'Aestheticali Spa | Your Philadelphia Spa Escape',
