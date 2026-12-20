@@ -1,0 +1,97 @@
+'use server'
+
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { SignJWT, jwtVerify } from 'jose'
+import bcrypt from 'bcryptjs'
+import { eq } from 'drizzle-orm'
+import { revalidatePath } from 'next/cache'
+import { z } from 'zod'
+import { db } from '@/lib/db'
+import { adminUsers, contactProfiles, loginAttempts, settings } from '@/lib/schema'
+
+const cookieName = 'aestheticali_session'
+const secret = () => {
+  const value = process.env.SESSION_SECRET
+  if (!value || value.length < 32) throw new Error('SESSION_SECRET must be set to at least 32 characters.')
+  return new TextEncoder().encode(value)
+}
+
+export async function isAdmin() {
+  try {
+    const token = (await cookies()).get(cookieName)?.value
+    if (!token) return false
+    const { payload } = await jwtVerify(token, secret())
+    return payload.role === 'owner' && typeof payload.sub === 'string'
+  } catch {
+    return false
+  }
+}
+
+export async function login(formData: FormData) {
+  const parsed = z.object({ email: z.string().email().max(254), password: z.string().min(1).max(128) }).safeParse({
+    email: formData.get('email'), password: formData.get('password'),
+  })
+  if (!parsed.success) redirect('/admin?error=invalid')
+  const email = parsed.data.email.toLowerCase()
+  const now = Math.floor(Date.now() / 1000)
+  const attempt = db.select().from(loginAttempts).where(eq(loginAttempts.email, email)).get()
+  if (attempt && now - attempt.windowStartedAt < 900 && attempt.failures >= 5) redirect('/admin?error=invalid')
+  const user = db.select().from(adminUsers).where(eq(adminUsers.email, email)).get()
+  if (!user || !(await bcrypt.compare(parsed.data.password, user.passwordHash))) {
+    const inWindow = attempt && now - attempt.windowStartedAt < 900
+    const failures = inWindow ? attempt.failures + 1 : 1
+    const windowStartedAt = inWindow ? attempt.windowStartedAt : now
+    db.insert(loginAttempts).values({ email, failures, windowStartedAt }).onConflictDoUpdate({ target: loginAttempts.email, set: { failures, windowStartedAt } }).run()
+    redirect('/admin?error=invalid')
+  }
+  db.delete(loginAttempts).where(eq(loginAttempts.email, email)).run()
+  const token = await new SignJWT({ role: 'owner' }).setProtectedHeader({ alg: 'HS256' }).setSubject(String(user.id)).setIssuedAt().setExpirationTime('8h').sign(secret())
+  ;(await cookies()).set(cookieName, token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 8 * 60 * 60 })
+  redirect('/admin')
+}
+
+export async function logout() {
+  ;(await cookies()).delete(cookieName)
+  redirect('/admin')
+}
+
+export async function activateProfile(formData: FormData) {
+  if (!(await isAdmin())) redirect('/admin')
+  const id = Number(formData.get('id'))
+  if (!Number.isInteger(id) || id < 1) return
+  db.transaction((tx) => {
+    tx.update(contactProfiles).set({ isActive: false }).run()
+    tx.update(contactProfiles).set({ isActive: true }).where(eq(contactProfiles.id, id)).run()
+  })
+  revalidatePath('/')
+  revalidatePath('/admin')
+}
+
+export async function updateSettings(formData: FormData) {
+  if (!(await isAdmin())) redirect('/admin')
+  const parsed = z.object({
+    hero_title: z.string().trim().min(4).max(120),
+    booking_url: z.string().url().max(500),
+    announcement: z.string().trim().max(180),
+  }).safeParse({
+    hero_title: formData.get('hero_title'), booking_url: formData.get('booking_url'), announcement: formData.get('announcement'),
+  })
+  if (!parsed.success) return
+  for (const [key, value] of Object.entries(parsed.data)) {
+    db.insert(settings).values({ key, value }).onConflictDoUpdate({ target: settings.key, set: { value } }).run()
+  }
+  revalidatePath('/')
+  revalidatePath('/admin')
+}
+
+export async function addContactProfile(formData: FormData) {
+  if (!(await isAdmin())) redirect('/admin')
+  const parsed = z.object({ label: z.string().trim().min(2).max(40), phone: z.string().trim().min(5).max(30), whatsapp: z.string().trim().max(30).optional(), email: z.string().email().max(254), address: z.string().trim().min(5).max(250), noticeText: z.string().trim().max(200) }).safeParse({
+    label: formData.get('label'), phone: formData.get('phone'), whatsapp: formData.get('whatsapp') || undefined,
+    email: formData.get('email'), address: formData.get('address'), noticeText: formData.get('noticeText'),
+  })
+  if (!parsed.success) return
+  db.insert(contactProfiles).values({ ...parsed.data, isActive: false }).run()
+  revalidatePath('/admin')
+}
