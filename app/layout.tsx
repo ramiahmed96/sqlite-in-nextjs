@@ -9,7 +9,7 @@ const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', display
 export const metadata: Metadata = {
   title: 'Aestheticali Spa | Your Philadelphia Spa Escape',
   description: 'Aestheticali Spa is your Philadelphia neighborhood hideaway for spa treatments, rejuvenation, waxing, massage, and henna. Come as you are, Bestie.',
-  openGraph: { title: 'Aestheticali Spa | Your Philadelphia Spa Escape', description: 'A little care goes a long way. Find your feel-good at Aestheticali Spa in Philadelphia.', type: 'website', images: ['/aestheticali-hero.png'] },
+  openGraph: { title: 'Aestheticali Spa | Your Philadelphia Spa Escape', description: 'A little care goes a long way. Find your feel-good at Aestheticali Spa in Philadelphia.', type: 'website' },
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 }
 

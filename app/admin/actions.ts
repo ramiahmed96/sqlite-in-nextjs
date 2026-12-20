@@ -8,7 +8,7 @@ import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { db } from '@/lib/db'
-import { adminUsers, contactProfiles, loginAttempts, settings } from '@/lib/schema'
+import { adminUsers, contactProfiles, loginAttempts, services, settings } from '@/lib/schema'
 
 const cookieName = 'aestheticali_session'
 const secret = () => {
@@ -93,5 +93,27 @@ export async function addContactProfile(formData: FormData) {
   })
   if (!parsed.success) return
   db.insert(contactProfiles).values({ ...parsed.data, isActive: false }).run()
+  revalidatePath('/admin')
+}
+
+export async function addService(formData: FormData) {
+  if (!(await isAdmin())) redirect('/admin')
+  const parsed = z.object({ title: z.string().trim().min(2).max(80), description: z.string().trim().min(5).max(240), buttonLabel: z.string().trim().min(2).max(40), href: z.string().url().max(500) }).safeParse({
+    title: formData.get('title'), description: formData.get('description'), buttonLabel: formData.get('buttonLabel'), href: formData.get('href'),
+  })
+  if (!parsed.success) return
+  const maxOrder = db.select({ sortOrder: services.sortOrder }).from(services).all().reduce((max, service) => Math.max(max, service.sortOrder), -1)
+  db.insert(services).values({ ...parsed.data, sortOrder: maxOrder + 1, active: true }).run()
+  revalidatePath('/')
+  revalidatePath('/admin')
+}
+
+export async function toggleService(formData: FormData) {
+  if (!(await isAdmin())) redirect('/admin')
+  const id = Number(formData.get('id'))
+  const active = formData.get('active') === 'true'
+  if (!Number.isInteger(id) || id < 1) return
+  db.update(services).set({ active }).where(eq(services.id, id)).run()
+  revalidatePath('/')
   revalidatePath('/admin')
 }
