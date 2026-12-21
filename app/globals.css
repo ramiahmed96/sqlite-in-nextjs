@@ -4,15 +4,15 @@
 
 :root {
   color-scheme: light;
-  --background: #f4f0e6;
-  --foreground: #14382b;
-  --cream: #f4f0e6;
-  --paper: #fffdf7;
-  --plum: #14382b;
-  --rose: #d6dfd4;
-  --gold: #b89c69;
-  --muted: #14382b;
-  --border: #d6dfd4;
+  --background: #f3f7f0;
+  --foreground: #153d2b;
+  --cream: #f3f7f0;
+  --paper: #fffefa;
+  --plum: #153d2b;
+  --rose: #dce9d8;
+  --gold: #5e8754;
+  --muted: #153d2b;
+  --border: #dce9d8;
   --radius: 1.25rem;
 }
 
@@ -400,3 +400,47 @@ h1, h2, h3, p { margin-top: 0; }
   .pricing-promotions article { padding: 0; }
   .pricing-contact { margin-top: 32px; }
 }
+
+/* A botanical, light-filled refresh for the spa's visual identity. */
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.site-header { background: rgb(243 247 240 / 94%); border-bottom-color: var(--border); gap: 16px; }
+.site-header nav { gap: clamp(8px, 1.2vw, 16px); font-size: 10px; }
+.site-header nav a { white-space: nowrap; }
+.brand-mark { border-color: var(--gold); color: var(--gold); }
+.announcement { background: var(--plum); }
+.announcement a { color: var(--rose); }
+.hero { min-height: 660px; padding-top: 52px; padding-bottom: 62px; }
+.hero-copy { padding: 42px 34px 66px 5%; background: var(--plum); color: var(--paper); }
+.hero-copy .eyebrow, .hero-copy .script { color: var(--rose); }
+.hero-copy h1 { color: var(--paper); }
+.hero-intro, .hero-note { color: var(--rose); }
+.hero-note { left: calc(5% + 34px); }
+.hero-copy .button-dark { background: var(--paper); color: var(--plum); }
+.hero-copy .button-dark:hover { background: var(--rose); }
+.hero-visual { min-height: 460px; }
+.hero-stamp { border-color: var(--gold); color: var(--plum); box-shadow: 0 12px 35px rgb(21 61 43 / 12%); }
+.hero-stamp i { color: var(--gold); }
+.image-caption, .setting-photo > span, .location-photo-label { background: rgb(21 61 43 / 82%); }
+.marquee, .services-section { background: var(--rose); }
+.marquee b, .eyebrow, .script, .section-heading h2 em, .philosophy h2 em,
+.closing h2 em, .setting-copy h2 em, .booking-intro h2 em,
+.booking-steps > h2 em { color: var(--gold); }
+.service-card, .offer-card { border: 1px solid var(--border); }
+.service-card-1, .offer-card:nth-child(2) { background: var(--rose); }
+.button-dark { background: var(--plum); }
+.button-dark:hover { background: var(--gold); }
+.text-link { border-color: var(--gold); }
+.site-header nav a:hover, .footer a:hover, .text-link:hover { color: var(--gold); }
+.pricing-section, .closing { background: var(--plum); }
+.pricing-heading .eyebrow, .pricing-heading h2 em, .price-group h3,
+.price-item-name small, .price-value, .pricing-promotions h3,
+.pricing-contact > p, .pricing-instagram { color: var(--rose); }
+.pricing-area-control { border-color: var(--rose); }
+.pricing-area-control button[aria-pressed="true"] { background: var(--rose); color: var(--plum); }
+.pricing-promotions { border-top-color: var(--rose); }
+.footer, .locations-section { background: var(--rose); }
+.location-card { background: var(--paper); }
+.booking-section { background: var(--rose); }
+.booking-fields input:focus, .booking-fields select:focus, .booking-fields textarea:focus,
+.booking-status-form select:focus { outline-color: var(--gold); }
+.admin-shell { background: var(--background); }
