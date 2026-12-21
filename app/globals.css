@@ -57,7 +57,6 @@ button, input { font: inherit; }
 .gallery-photo:hover .gallery-image { transform: scale(1.035); }
 .gallery-photo figcaption { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--plum); font-family: var(--font-cormorant), Georgia, serif; font-size: 17px; }
 .gallery-photo figcaption span:last-child { color: var(--gold); font-family: var(--font-dm-sans), sans-serif; font-size: 9px; }
-.gallery-video-link { margin-top: 24px; }
 .booking-section { padding-top: 88px; padding-bottom: 100px; display: grid; grid-template-columns: .72fr 1fr; gap: clamp(40px, 9vw, 130px); align-items: start; background: #f0e5df; }
 .booking-intro h2 { margin: 0 0 18px; font-family: var(--font-cormorant), Georgia, serif; font-size: clamp(46px, 5vw, 66px); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; }
 .booking-intro h2 em { color: #a77980; font-weight: 400; }
