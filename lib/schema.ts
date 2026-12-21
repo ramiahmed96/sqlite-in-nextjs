@@ -69,3 +69,14 @@ export const loginAttempts = sqliteTable('login_attempts', {
   failures: integer('failures').notNull().default(0),
   windowStartedAt: integer('window_started_at').notNull(),
 })
+
+export const menuPrices = sqliteTable('menu_prices', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  groupKey: text('group_key').notNull(),
+  name: text('name').notNull(),
+  nameArabic: text('name_arabic').notNull(),
+  duration: text('duration'),
+  durationArabic: text('duration_arabic'),
+  price: integer('price').notNull(),
+  sortOrder: integer('sort_order').notNull().default(0),
+})

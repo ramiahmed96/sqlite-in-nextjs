@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { asc, eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
-import { contactProfiles, galleryImages, offers, services, settings } from '@/lib/schema'
+import { contactProfiles, galleryImages, menuPrices, offers, services, settings } from '@/lib/schema'
 import { submitBookingRequest } from './booking-actions'
 import { PricingSection } from '@/components/pricing-section'
 
@@ -40,6 +40,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
   const usaContact = profiles.find((profile) => /usa|united states|philadelphia/i.test(`${profile.label} ${profile.address}`))
   const serviceList = db.select().from(services).where(eq(services.active, true)).orderBy(asc(services.sortOrder)).all()
   const offerList = db.select().from(offers).where(eq(offers.active, true)).orderBy(asc(offers.sortOrder)).all()
+  const priceList = db.select().from(menuPrices).orderBy(asc(menuPrices.groupKey), asc(menuPrices.sortOrder)).all()
   const galleryList = db.select().from(galleryImages).orderBy(asc(galleryImages.sortOrder)).all()
   const siteName = setting('site_name', 'Aestheticali Spa')
   const phone = contact?.phone ?? '215.526.1800'
@@ -94,7 +95,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
 
       <section className="services-section" id="services"><div className="section-wrap"><div className="section-label"><span>{isArabic ? 'طقسكِ القادم' : 'YOUR NEXT LITTLE RITUAL'}</span><span>{isArabic ? '02 / أجمل ما لدينا' : '02 / THE GOOD STUFF'}</span></div><div className="section-heading"><div><p className="eyebrow">{isArabic ? 'لمسة تناسب كل جانب منكِ' : 'A LITTLE SOMETHING FOR EVERY YOU'}</p><h2>{isArabic ? <>اختاري ما <em>يسعدكِ.</em></> : <>Find your <em>feel-good.</em></>}</h2></div><p>{isArabic ? 'لدينا مجموعة من الخدمات لدعم راحتكِ. اختاري ما ترغبين بحجزه ودعينا نهتم بالباقي.' : "We have a variety of services to support your wellness. Choose what you're looking to book and let us take it from there."}</p></div><div className="service-grid">{serviceList.map((service, index) => <article className={`service-card service-card-${index % 2}`} key={service.id}><div className="service-card-top"><span>0{index + 1}</span><span>•</span></div><div className="service-card-copy"><p className="eyebrow">{isArabic ? 'من اختيارات Aestheticali' : 'AESTHETICALI FAVORITE'}</p><h3>{isArabic ? serviceArabic[service.title]?.title ?? service.title : service.title}</h3><p>{isArabic ? serviceArabic[service.title]?.description ?? service.description : service.description}</p><a className="text-link" href={bookingHref(service.title)}>{isArabic ? 'اختاري هذه الخدمة' : 'Book this service'} <span aria-hidden="true">→</span></a></div></article>)}</div><p className="service-footnote">{isArabic ? 'يرجى اختيار الخدمة التي ترغبين بحجزها' : "PLEASE SELECT THE SERVICE YOU'RE LOOKING TO BOOK"}</p></div></section>
 
-      <PricingSection isArabic={isArabic} />
+      <PricingSection isArabic={isArabic} prices={priceList} />
 
       <section className="treats section-wrap" id="treats"><div className="section-label"><span>{isArabic ? 'شاركي الشعور الجميل' : 'PASS THE GOOD FEELING ON'}</span><span>{isArabic ? '03 / هدايا صغيرة' : '03 / LITTLE TREATS'}</span></div><div className="section-heading"><div><p className="eyebrow">{isArabic ? 'لكِ أو لشخصكِ المفضل' : 'FOR YOU OR YOUR FAVORITE HUMAN'}</p><h2>{isArabic ? <>أهدي لمسة من <em>الإشراق.</em></> : <>Give a little <em>glow.</em></>}</h2></div><p>{isArabic ? 'لا تفوّتي فرصة تدليل نفسك أو من تحبين.' : 'Never miss the opportunity to pamper yourself or others.'}</p></div><div className="offer-grid">{offerList.map((offer, index) => <article className="offer-card" key={offer.id}><span className="offer-number">0{index + 1}</span>{offer.badge && <span className="offer-badge">{isArabic && offer.badge.toLowerCase().includes('coming') ? 'قريباً' : offer.badge}</span>}<h3>{isArabic ? offerArabic[offer.title]?.title ?? offer.title : offer.title}</h3><p>{isArabic ? offerArabic[offer.title]?.description ?? offer.description : offer.description}</p>{offer.href ? <a href={offer.href} target="_blank" rel="noreferrer" className="text-link">{isArabic ? 'أهديها لمن تحبين' : 'Treat somebody'} <span aria-hidden="true">↗</span></a> : <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="text-link">{isArabic ? 'اتصلي للطلب' : 'Call to place an order'} <span aria-hidden="true">→</span></a>}</article>)}</div></section>
 

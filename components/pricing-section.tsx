@@ -2,25 +2,15 @@
 
 import { useState } from 'react'
 
-type PriceItem = { name: string; duration?: string; price: number; nameArabic: string; durationArabic?: string }
-
-const massage: PriceItem[] = [
-  { name: 'Full Body', duration: '60 min', price: 1200, nameArabic: 'مساج الجسم بالكامل', durationArabic: '٦٠ دقيقة' },
-  { name: 'Back', duration: '30 min', price: 700, nameArabic: 'مساج الظهر', durationArabic: '٣٠ دقيقة' },
-  { name: 'Headache Relief', duration: '30 min', price: 650, nameArabic: 'تخفيف الصداع', durationArabic: '٣٠ دقيقة' },
-  { name: 'Pain Relief', duration: '60 min', price: 1500, nameArabic: 'تخفيف الألم', durationArabic: '٦٠ دقيقة' },
-  { name: 'Reflexology', duration: '30 min', price: 650, nameArabic: 'ريفلكسولوجي', durationArabic: '٣٠ دقيقة' },
-]
-
-const waxing: PriceItem[] = [
-  { name: 'Full Leg', price: 600, nameArabic: 'الساق بالكامل' },
-  { name: 'Half Leg', price: 350, nameArabic: 'نصف الساق' },
-  { name: 'Arms', price: 400, nameArabic: 'الذراعان' },
-  { name: 'Underarms', price: 200, nameArabic: 'الإبطان' },
-  { name: 'Mustache', price: 100, nameArabic: 'الشارب' },
-  { name: 'Back', price: 400, nameArabic: 'الظهر' },
-  { name: 'Signature Silky Smooth', price: 1000, nameArabic: 'سيغنتشر سيلكي سموز' },
-]
+type PriceItem = {
+  id: number
+  groupKey: string
+  name: string
+  duration: string | null
+  price: number
+  nameArabic: string
+  durationArabic: string | null
+}
 
 const promotions = [
   { english: 'Glow & Relax', englishDetail: 'Any wax + any massage — save 10%', arabic: 'توهج واسترخاء', arabicDetail: 'أي خدمة واكس + أي مساج — وفّري ١٠٪' },
@@ -33,12 +23,15 @@ function formatPrice(price: number, outsideArea: boolean) {
   return `EGP ${adjustedPrice.toLocaleString('en-US')}`
 }
 
-export function PricingSection({ isArabic }: { isArabic: boolean }) {
+export function PricingSection({ isArabic, prices }: { isArabic: boolean; prices: PriceItem[] }) {
   const [outsideArea, setOutsideArea] = useState(false)
   const serviceGroups = [
-    { title: isArabic ? 'المساج' : 'Massage', items: massage },
-    { title: isArabic ? 'إزالة الشعر بالشمع' : 'Waxing', items: waxing },
-  ]
+    { key: 'massage', title: isArabic ? 'المساج' : 'Massage' },
+    { key: 'waxing', title: isArabic ? 'إزالة الشعر بالشمع' : 'Waxing' },
+  ].map((group) => ({
+    ...group,
+    items: prices.filter((price) => price.groupKey === group.key),
+  }))
 
   return (
     <section className="pricing-section" id="pricing" aria-labelledby="pricing-title" lang={isArabic ? 'ar' : 'en'} dir={isArabic ? 'rtl' : 'ltr'}>

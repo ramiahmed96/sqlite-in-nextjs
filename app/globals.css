@@ -206,6 +206,18 @@ h1, h2, h3, p { margin-top: 0; }
 .panel-title .eyebrow { margin-bottom: 6px; }
 .panel-title h2 { margin: 0; font-family: var(--font-cormorant), Georgia, serif; font-size: 28px; font-weight: 500; }
 .admin-panel > p { margin: 12px 0 18px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.price-editor-groups { display: flex; flex-direction: column; gap: 21px; }
+.price-editor-group h3 { margin: 0 0 6px; color: var(--gold); font-family: var(--font-cormorant), Georgia, serif; font-size: 21px; font-weight: 500; }
+.price-editor-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 290px); align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.price-editor-name { display: flex; flex-direction: column; gap: 4px; }
+.price-editor-name strong { font-size: 11px; font-weight: 500; }
+.price-editor-name span { color: var(--muted); font-size: 10px; }
+.price-editor-form { display: grid; grid-template-columns: minmax(100px, 1fr) auto; align-items: end; gap: 9px; }
+.price-editor-form label { display: flex; flex-direction: column; gap: 6px; color: var(--plum); font-size: 9px; font-weight: 600; }
+.price-editor-form input { min-height: 38px; width: 100%; padding: 0 10px; border: 1px solid var(--border); border-radius: 0; background: var(--cream); color: var(--plum); font-size: 12px; outline: none; }
+.price-editor-form input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgb(184 156 105 / 18%); }
+.price-editor-form .button { min-height: 38px; }
+.price-saved-message { padding: 10px 12px; background: var(--rose); color: var(--plum); font-size: 11px; }
 .status-pill, .count-pill { padding: 5px 8px; background: var(--rose); color: var(--plum); font-size: 8px; letter-spacing: .1em; }
 .profile-list { display: flex; flex-direction: column; }
 .profile-row { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); }
@@ -309,6 +321,8 @@ h1, h2, h3, p { margin-top: 0; }
   .admin-panel { padding: 18px; }
   .profile-row { align-items: flex-start; flex-direction: column; justify-content: center; padding: 12px 0; }
   .profile-row .button { min-height: 30px; }
+  .price-editor-row { grid-template-columns: minmax(0, 1fr); gap: 9px; align-items: start; }
+  .price-editor-form { grid-template-columns: minmax(0, 1fr) auto; }
 }
 .locations-section { padding-top: 86px; padding-bottom: 92px; background: var(--paper); }
 .location-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }

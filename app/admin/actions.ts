@@ -8,7 +8,7 @@ import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { db } from '@/lib/db'
-import { adminUsers, bookingRequests, contactProfiles, galleryImages, loginAttempts, services, settings } from '@/lib/schema'
+import { adminUsers, bookingRequests, contactProfiles, galleryImages, loginAttempts, menuPrices, services, settings } from '@/lib/schema'
 
 const cookieName = 'aestheticali_session'
 const secret = () => {
@@ -140,6 +140,23 @@ export async function updateGalleryImage(formData: FormData) {
   db.update(galleryImages).set({ ...parsed.data, ...(imageData ? { image: imageData } : {}) }).where(eq(galleryImages.id, id)).run()
   revalidatePath('/')
   revalidatePath('/admin')
+}
+
+export async function updateMenuPrice(formData: FormData) {
+  if (!(await isAdmin())) redirect('/admin')
+  const parsed = z.object({
+    id: z.coerce.number().int().positive(),
+    price: z.coerce.number().int().min(0).max(1_000_000),
+  }).safeParse({
+    id: formData.get('id'),
+    price: formData.get('price'),
+  })
+  if (!parsed.success) return
+  const result = db.update(menuPrices).set({ price: parsed.data.price }).where(eq(menuPrices.id, parsed.data.id)).run()
+  if (!result.changes) return
+  revalidatePath('/')
+  revalidatePath('/admin')
+  redirect('/admin?priceSaved=1#price-management')
 }
 
 export async function updateBookingStatus(formData: FormData) {
