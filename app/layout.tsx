@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 }
 
-export const viewport: Viewport = { colorScheme: 'light', themeColor: '#f8f4ee', width: 'device-width', initialScale: 1, userScalable: true }
+export const viewport: Viewport = { colorScheme: 'light', themeColor: '#14382b', width: 'device-width', initialScale: 1, userScalable: true }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" className="bg-background" data-scroll-behavior="smooth"><body className={`${cormorant.variable} ${dmSans.variable} antialiased`}>{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
