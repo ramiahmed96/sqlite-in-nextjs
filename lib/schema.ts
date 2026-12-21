@@ -51,6 +51,7 @@ export const bookingRequests = sqliteTable('booking_requests', {
   email: text('email').notNull(),
   phone: text('phone').notNull(),
   service: text('service').notNull(),
+  location: text('location').notNull().default('Philadelphia, USA'),
   requestedDate: text('requested_date').notNull(),
   message: text('message').notNull().default(''),
   status: text('status').notNull().default('new'),

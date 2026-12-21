@@ -7,15 +7,15 @@ const cormorant = Cormorant_Garamond({ subsets: ['latin'], variable: '--font-cor
 const dmSans = Noto_Sans_Arabic({ subsets: ['arabic', 'latin'], variable: '--font-dm-sans', weight: ['400', '500', '600', '700'], display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Aestheticali Spa | Your Philadelphia Spa Escape',
-  description: 'Aestheticali Spa is your Philadelphia neighborhood hideaway for spa treatments, rejuvenation, waxing, massage, and henna. Come as you are, Bestie.',
-  openGraph: { title: 'Aestheticali Spa | Your Philadelphia Spa Escape', description: 'A little care goes a long way. Find your feel-good at Aestheticali Spa in Philadelphia.', type: 'website' },
+  title: 'Aestheticali Spa | Cairo & Philadelphia',
+  description: 'Find your feel-good at Aestheticali Spa in Cairo, Egypt or Philadelphia, USA. Explore treatments and request your appointment directly on our website.',
+  openGraph: { title: 'Aestheticali Spa | Cairo & Philadelphia', description: 'Spa treatments, rejuvenation, waxing, massage, and henna in Cairo and Philadelphia. Request your visit directly on our website.', type: 'website' },
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 }
 
 export const viewport: Viewport = { colorScheme: 'light', themeColor: '#f8f4ee', width: 'device-width', initialScale: 1, userScalable: true }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className="bg-background"><body className={`${cormorant.variable} ${dmSans.variable} antialiased`}>{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="en" className="bg-background" data-scroll-behavior="smooth"><body className={`${cormorant.variable} ${dmSans.variable} antialiased`}>{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
 }
 

@@ -35,7 +35,7 @@ export function migrate() {
     );
     CREATE TABLE IF NOT EXISTS booking_requests (
       id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL,
-      phone TEXT NOT NULL, service TEXT NOT NULL, requested_date TEXT NOT NULL,
+      phone TEXT NOT NULL, service TEXT NOT NULL, location TEXT NOT NULL DEFAULT 'Philadelphia, USA', requested_date TEXT NOT NULL,
       message TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS admin_users (
@@ -49,9 +49,13 @@ export function migrate() {
       email TEXT PRIMARY KEY, failures INTEGER NOT NULL DEFAULT 0, window_started_at INTEGER NOT NULL
     );
   `)
+  const bookingColumns = sqlite.pragma('table_info(booking_requests)') as { name: string }[]
+  if (!bookingColumns.some((column) => column.name === 'location')) {
+    sqlite.exec("ALTER TABLE booking_requests ADD COLUMN location TEXT NOT NULL DEFAULT 'Philadelphia, USA'")
+  }
   const insertSetting = sqlite.prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)')
   const defaults: Record<string, string> = {
-    site_name: 'Aestheticali Spa', booking_url: 'https://aestheticali.glossgenius.com/',
+    site_name: 'Aestheticali Spa',
     gift_url: 'https://aestheticali.glossgenius.com/gift-cards', hero_title: 'Pamper & Indulge Yourself Here',
     hero_kicker: 'Hey, Besties', announcement: 'A little more you-time looks good on you.',
   }

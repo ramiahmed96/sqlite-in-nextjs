@@ -122,7 +122,6 @@ h1, h2, h3, p { margin-top: 0; }
 .script { color: #a77980; font-size: .86em; font-style: italic; letter-spacing: -.02em; }
 .hero-intro { max-width: 335px; margin: 0 0 28px; color: #75686a; font-size: 14px; line-height: 1.8; }
 .hero-note { position: absolute; bottom: 0; left: 5%; display: flex; align-items: center; gap: 11px; color: var(--muted); font-size: 10px; line-height: 1.45; }
-.tiny-flower { color: var(--gold); font-size: 25px; }
 .hero-visual { height: clamp(390px, 43vw, 550px); position: relative; background: #e6d7ca; }
 .hero-image { object-fit: cover; }
 .image-caption { position: absolute; right: 0; bottom: 0; left: 0; padding: 14px 18px; display: flex; justify-content: space-between; background: rgb(56 42 47 / 72%); color: var(--paper); font-size: 8px; letter-spacing: .16em; }
@@ -168,7 +167,6 @@ h1, h2, h3, p { margin-top: 0; }
 .offer-card > p { flex: 1; }
 .offer-card .text-link { margin-top: 6px; }
 .closing { min-height: 400px; padding: 64px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--plum); color: var(--paper); text-align: center; }
-.closing-flower { margin-bottom: 13px; color: var(--gold); font-size: 28px; }
 .closing .eyebrow { margin-bottom: 14px; }
 .closing h2 { margin-bottom: 24px; font-size: clamp(43px, 5vw, 63px); }
 .closing h2 em { color: var(--rose); }
@@ -312,6 +310,40 @@ h1, h2, h3, p { margin-top: 0; }
   .profile-row { align-items: flex-start; flex-direction: column; justify-content: center; padding: 12px 0; }
   .profile-row .button { min-height: 30px; }
 }
+.locations-section { padding-top: 86px; padding-bottom: 92px; background: var(--paper); }
+.location-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.location-card { min-width: 0; display: grid; grid-template-columns: .92fr 1fr; background: var(--cream); }
+.location-image-wrap { min-height: 330px; position: relative; overflow: hidden; background: var(--rose); }
+.location-image { object-fit: cover; transition: transform .5s ease; }
+.location-card:hover .location-image { transform: scale(1.035); }
+.location-photo-label { position: absolute; right: 0; bottom: 0; left: 0; padding: 12px 14px; background: rgb(56 42 47 / 72%); color: var(--paper); font-size: 8px; letter-spacing: .12em; }
+.location-card-copy { padding: 25px; display: flex; flex-direction: column; align-items: flex-start; }
+.location-card-copy .eyebrow { margin-bottom: 8px; }
+.location-card-copy h3 { margin: 0 0 5px; font-family: var(--font-cormorant), Georgia, serif; font-size: clamp(28px, 3vw, 39px); font-weight: 500; }
+.location-region { margin: 0 0 14px; color: #75686a; font-size: 11px; }
+.location-address { min-height: 40px; margin: 0 0 17px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.location-card-copy .button { margin-top: auto; padding: 0 15px; font-size: 9px; }
+.booking-steps { padding-top: 78px; padding-bottom: 86px; }
+.booking-steps > h2 { margin: 37px 0 30px; font-family: var(--font-cormorant), Georgia, serif; font-size: clamp(40px, 4.7vw, 59px); font-weight: 500; line-height: 1.05; }
+.booking-steps > h2 em { color: #a77980; font-weight: 400; }
+.booking-steps-grid { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
+.booking-steps-grid > li { padding: 18px 20px 0 0; display: flex; gap: 16px; border-top: 1px solid var(--border); }
+.booking-steps-grid > li > span { color: var(--gold); font-size: 10px; letter-spacing: .1em; }
+.booking-steps-grid h3 { margin: 0 0 7px; font-family: var(--font-cormorant), Georgia, serif; font-size: 23px; font-weight: 500; }
+.booking-steps-grid p { max-width: 270px; margin: 0; color: #75686a; font-size: 11px; line-height: 1.7; }
+@media (max-width: 680px) {
+  .locations-section { padding-top: 65px; padding-bottom: 70px; }
+  .location-grid { grid-template-columns: 1fr; gap: 14px; }
+  .location-card { grid-template-columns: 1fr; }
+  .location-image-wrap { min-height: 245px; }
+  .location-card-copy { padding: 22px; }
+  .location-card-copy h3 { font-size: 34px; }
+  .booking-steps { padding-top: 62px; padding-bottom: 68px; }
+  .booking-steps > h2 { margin: 30px 0 23px; font-size: 45px; }
+  .booking-steps-grid { grid-template-columns: 1fr; gap: 18px; }
+  .booking-steps-grid > li { padding-top: 14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

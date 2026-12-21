@@ -72,10 +72,9 @@ export async function updateSettings(formData: FormData) {
   if (!(await isAdmin())) redirect('/admin')
   const parsed = z.object({
     hero_title: z.string().trim().min(4).max(120),
-    booking_url: z.string().url().max(500),
     announcement: z.string().trim().max(180),
   }).safeParse({
-    hero_title: formData.get('hero_title'), booking_url: formData.get('booking_url'), announcement: formData.get('announcement'),
+    hero_title: formData.get('hero_title'), announcement: formData.get('announcement'),
   })
   if (!parsed.success) return
   for (const [key, value] of Object.entries(parsed.data)) {
