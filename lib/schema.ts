@@ -37,6 +37,26 @@ export const offers = sqliteTable('offers', {
   active: integer('active', { mode: 'boolean' }).notNull().default(true),
 })
 
+export const galleryImages = sqliteTable('gallery_images', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  title: text('title').notNull(),
+  alt: text('alt').notNull(),
+  image: text('image').notNull(),
+  sortOrder: integer('sort_order').notNull().default(0),
+})
+
+export const bookingRequests = sqliteTable('booking_requests', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  name: text('name').notNull(),
+  email: text('email').notNull(),
+  phone: text('phone').notNull(),
+  service: text('service').notNull(),
+  requestedDate: text('requested_date').notNull(),
+  message: text('message').notNull().default(''),
+  status: text('status').notNull().default('new'),
+  createdAt: text('created_at').notNull(),
+})
+
 export const adminUsers = sqliteTable('admin_users', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   email: text('email').notNull().unique(),

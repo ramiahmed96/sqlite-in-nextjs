@@ -29,6 +29,15 @@ export function migrate() {
       id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, description TEXT NOT NULL,
       badge TEXT, href TEXT, sort_order INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1
     );
+    CREATE TABLE IF NOT EXISTS gallery_images (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, alt TEXT NOT NULL,
+      image TEXT NOT NULL, sort_order INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE TABLE IF NOT EXISTS booking_requests (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL,
+      phone TEXT NOT NULL, service TEXT NOT NULL, requested_date TEXT NOT NULL,
+      message TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS admin_users (
       id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL
     );
@@ -58,6 +67,13 @@ export function migrate() {
     const insert = sqlite.prepare('INSERT INTO services (title, description, button_label, href, sort_order) VALUES (?, ?, ?, ?, ?)')
     insert.run('Henna Art', 'Intricate, hand-drawn adornment for your moments worth celebrating.', 'Explore henna', 'https://hayaatidesigns.com/', 0)
     insert.run('Rejuvenate', 'Make space to restore, renew, and feel like yourself again.', 'Book your visit', 'https://aestheticali.glossgenius.com/', 1)
+  }
+  const galleryCount = (sqlite.prepare('SELECT COUNT(*) AS count FROM gallery_images').get() as { count: number }).count
+  if (!galleryCount) {
+    const insert = sqlite.prepare('INSERT INTO gallery_images (title, alt, image, sort_order) VALUES (?, ?, ?, ?)')
+    insert.run('A slower kind of care', 'A therapist giving a relaxing shoulder massage in a sunlit spa room', '/images/spa-massage.png', 0)
+    insert.run('A moment to restore', 'A licensed esthetician providing a gentle facial treatment', '/images/spa-facial.png', 1)
+    insert.run('Your room to exhale', 'A peaceful spa treatment room with soft daylight and fresh towels', '/images/spa-room.png', 2)
   }
   const offerCount = (sqlite.prepare('SELECT COUNT(*) AS count FROM offers').get() as { count: number }).count
   if (!offerCount) {

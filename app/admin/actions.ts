@@ -8,7 +8,7 @@ import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { db } from '@/lib/db'
-import { adminUsers, contactProfiles, loginAttempts, services, settings } from '@/lib/schema'
+import { adminUsers, bookingRequests, contactProfiles, galleryImages, loginAttempts, services, settings } from '@/lib/schema'
 
 const cookieName = 'aestheticali_session'
 const secret = () => {
@@ -115,5 +115,39 @@ export async function toggleService(formData: FormData) {
   if (!Number.isInteger(id) || id < 1) return
   db.update(services).set({ active }).where(eq(services.id, id)).run()
   revalidatePath('/')
+  revalidatePath('/admin')
+}
+
+export async function updateGalleryImage(formData: FormData) {
+  if (!(await isAdmin())) redirect('/admin')
+  const id = Number(formData.get('id'))
+  if (!Number.isInteger(id) || id < 1) return
+  const parsed = z.object({
+    title: z.string().trim().min(2).max(80),
+    alt: z.string().trim().min(5).max(240),
+  }).safeParse({ title: formData.get('title'), alt: formData.get('alt') })
+  if (!parsed.success) return
+
+  const image = formData.get('image')
+  let imageData: string | undefined
+  if (image instanceof File && image.size > 0) {
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
+    if (!allowedTypes.includes(image.type) || image.size > 2 * 1024 * 1024) return
+    imageData = `data:${image.type};base64,${Buffer.from(await image.arrayBuffer()).toString('base64')}`
+  } else if (image && typeof image !== 'string') {
+    return
+  }
+
+  db.update(galleryImages).set({ ...parsed.data, ...(imageData ? { image: imageData } : {}) }).where(eq(galleryImages.id, id)).run()
+  revalidatePath('/')
+  revalidatePath('/admin')
+}
+
+export async function updateBookingStatus(formData: FormData) {
+  if (!(await isAdmin())) redirect('/admin')
+  const id = Number(formData.get('id'))
+  const status = formData.get('status')
+  if (!Number.isInteger(id) || id < 1 || !['new', 'contacted', 'confirmed', 'closed'].includes(String(status))) return
+  db.update(bookingRequests).set({ status: String(status) }).where(eq(bookingRequests.id, id)).run()
   revalidatePath('/admin')
 }
