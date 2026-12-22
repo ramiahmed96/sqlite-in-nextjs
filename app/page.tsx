@@ -101,6 +101,19 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
 
       <section className="gallery-section section-wrap" id="gallery"><div className="section-label"><span>{isArabic ? 'لحظات من مساحتنا' : 'A CLOSER LOOK AROUND'}</span><span>{isArabic ? '04 / أجواء السبا' : '04 / INSIDE THE SPA'}</span></div><div className="section-heading"><div><p className="eyebrow">{isArabic ? 'مكان هادئ لكِ' : 'A REAL MOMENT, JUST FOR YOU'}</p><h2>{isArabic ? <>تفاصيل صغيرة،<br/><em>راحة كبيرة.</em></> : <>Little details.<br/><em>A softer day.</em></>}</h2></div><p>{isArabic ? 'شاهدي لمحة عن العناية والهدوء في انتظارك.' : 'Step inside for a glimpse of the gentle care and quiet moments waiting for you.'}</p></div><div className="gallery-grid">{galleryList.map((photo, index) => <figure className={`gallery-photo gallery-photo-${index}`} key={photo.id}><div className="gallery-image-wrap"><Image src={photo.image} alt={photo.alt} fill unoptimized sizes="(max-width: 700px) 100vw, 33vw" className="gallery-image" /></div><figcaption><span>{photo.title}</span><span>0{index + 1}</span></figcaption></figure>)}</div></section>
 
+      <section className="spa-film section-wrap" aria-labelledby="spa-film-title">
+        <div className="spa-film-copy">
+          <p className="eyebrow">{isArabic ? 'لحظة هدوء قصيرة' : 'A QUIET MOMENT, IN MOTION'}</p>
+          <h2 id="spa-film-title">{isArabic ? <>خذي نفساً<br/><em>واسترخي.</em></> : <>Take a breath.<br/><em>Stay awhile.</em></>}</h2>
+          <p>{isArabic ? 'مشهد هادئ من صور السبا، في فيديو قصير وصامت.' : 'A short, silent moving collage made from moments around the spa.'}</p>
+          <span className="spa-film-duration">{isArabic ? 'فيديو صامت · ٧ ثوانٍ' : 'SILENT MONTAGE · 7 SECONDS'}</span>
+        </div>
+        <video className="spa-film-video" controls playsInline preload="metadata" poster="/images/spa-massage.png" aria-label={isArabic ? 'فيديو هادئ من صور السبا' : 'A quiet spa photo montage'}>
+          <source src="/aestheticali-spa-moments.mp4" type="video/mp4" />
+          {isArabic ? 'متصفحك لا يدعم تشغيل الفيديو.' : 'Your browser does not support video playback.'}
+        </video>
+      </section>
+
       <section className="instagram-feature section-wrap" aria-labelledby="instagram-title">
         <a className="instagram-visual" href="https://www.instagram.com/reneeniuvellespa/" target="_blank" rel="noreferrer" aria-label={isArabic ? 'شاهدي المزيد على إنستغرام' : 'Visit Renee Niuvell Spa on Instagram'}>
           <Image src="/images/spa-room.png" alt={isArabic ? 'غرفة علاج هادئة في السبا' : 'A quiet treatment room at the spa'} fill sizes="(max-width: 700px) 100vw, 48vw" className="instagram-image" />

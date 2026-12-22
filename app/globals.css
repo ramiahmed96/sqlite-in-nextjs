@@ -445,6 +445,19 @@ h1, h2, h3, p { margin-top: 0; }
 .booking-status-form select:focus { outline-color: var(--gold); }
 .admin-shell { background: var(--background); }
 
+.spa-film { margin-top: 18px; margin-bottom: 18px; padding-top: 42px; padding-bottom: 42px; display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(32px, 7vw, 90px); background: var(--rose); color: var(--plum); }
+.spa-film-copy { max-width: 440px; }
+.spa-film-copy h2 { margin: 0 0 18px; color: var(--plum); font-family: var(--font-cormorant), Georgia, serif; font-size: clamp(44px, 5vw, 65px); font-weight: 500; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.spa-film-copy h2 em { color: var(--gold); font-weight: 400; }
+.spa-film-copy > p:not(.eyebrow) { max-width: 350px; margin-bottom: 22px; color: var(--plum); font-size: 13px; line-height: 1.75; }
+.spa-film-duration { color: var(--gold); font-size: 9px; letter-spacing: .12em; }
+.spa-film-video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--plum); object-fit: cover; }
+.spa-film-video:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 680px) {
+  .spa-film { margin-top: 0; margin-bottom: 0; padding-top: 36px; padding-bottom: 36px; grid-template-columns: 1fr; gap: 24px; }
+  .spa-film-copy h2 { font-size: 49px; }
+}
+
 .instagram-feature { margin-top: 18px; margin-bottom: 18px; padding-top: 42px; padding-bottom: 42px; display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: clamp(32px, 7vw, 90px); background: var(--plum); color: var(--paper); }
 .instagram-visual { min-height: 400px; position: relative; display: block; overflow: hidden; background: var(--rose); }
 .instagram-image { object-fit: cover; transition: transform .6s ease; }
