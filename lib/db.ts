@@ -48,6 +48,16 @@ export function migrate() {
     CREATE TABLE IF NOT EXISTS login_attempts (
       email TEXT PRIMARY KEY, failures INTEGER NOT NULL DEFAULT 0, window_started_at INTEGER NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS menu_prices (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      group_key TEXT NOT NULL CHECK (group_key IN ('massage', 'waxing')),
+      name TEXT NOT NULL,
+      name_arabic TEXT NOT NULL,
+      duration TEXT,
+      duration_arabic TEXT,
+      price INTEGER NOT NULL CHECK (price >= 0 AND price <= 1000000),
+      sort_order INTEGER NOT NULL DEFAULT 0
+    );
   `)
   const bookingColumns = sqlite.pragma('table_info(booking_requests)') as { name: string }[]
   if (!bookingColumns.some((column) => column.name === 'location')) {
@@ -85,6 +95,26 @@ export function migrate() {
     insert.run('Skin Care', 'Subscribe, give a gift, or purchase skin care.', 'Call to place order', null, 0)
     insert.run('Subscription', 'A little ritual, delivered regularly.', 'Coming soon', null, 1)
     insert.run('Gift Cards', 'Give someone you love a moment to exhale.', null, 'https://aestheticali.glossgenius.com/gift-cards', 2)
+  }
+  const priceCount = (sqlite.prepare('SELECT COUNT(*) AS count FROM menu_prices').get() as { count: number }).count
+  if (!priceCount) {
+    const insert = sqlite.prepare(`INSERT INTO menu_prices (group_key, name, name_arabic, duration, duration_arabic, price, sort_order)
+      VALUES (?, ?, ?, ?, ?, ?, ?)`)
+    const prices = [
+      ['massage', 'Full Body', 'مساج الجسم بالكامل', '60 min', '٦٠ دقيقة', 1200, 0],
+      ['massage', 'Back', 'مساج الظهر', '30 min', '٣٠ دقيقة', 700, 1],
+      ['massage', 'Headache Relief', 'تخفيف الصداع', '30 min', '٣٠ دقيقة', 650, 2],
+      ['massage', 'Pain Relief', 'تخفيف الألم', '60 min', '٦٠ دقيقة', 1500, 3],
+      ['massage', 'Reflexology', 'ريفلكسولوجي', '30 min', '٣٠ دقيقة', 650, 4],
+      ['waxing', 'Full Leg', 'الساق بالكامل', null, null, 600, 0],
+      ['waxing', 'Half Leg', 'نصف الساق', null, null, 350, 1],
+      ['waxing', 'Arms', 'الذراعان', null, null, 400, 2],
+      ['waxing', 'Underarms', 'الإبطان', null, null, 200, 3],
+      ['waxing', 'Mustache', 'الشارب', null, null, 100, 4],
+      ['waxing', 'Back', 'الظهر', null, null, 400, 5],
+      ['waxing', 'Signature Silky Smooth', 'سيغنتشر سيلكي سموز', null, null, 1000, 6],
+    ] as const
+    for (const price of prices) insert.run(...price)
   }
 }
 

@@ -8,7 +8,8 @@ import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { db } from '@/lib/db'
-import { adminUsers, bookingRequests, contactProfiles, galleryImages, loginAttempts, services, settings } from '@/lib/schema'
+import { adminUsers, bookingRequests, contactProfiles, galleryImages, loginAttempts, menuPrices, services, settings } from '@/lib/schema'
+import { siteCopyFields } from '@/lib/site-copy'
 
 const cookieName = 'aestheticali_session'
 const secret = () => {
@@ -70,15 +71,17 @@ export async function activateProfile(formData: FormData) {
 
 export async function updateSettings(formData: FormData) {
   if (!(await isAdmin())) redirect('/admin')
-  const parsed = z.object({
-    hero_title: z.string().trim().min(4).max(120),
-    announcement: z.string().trim().max(180),
-  }).safeParse({
-    hero_title: formData.get('hero_title'), announcement: formData.get('announcement'),
+  const updates = siteCopyFields.map(({ key }) => {
+    const rawValue = formData.get(key)
+    if (typeof rawValue !== 'string') return null
+    const value = rawValue.trim()
+    if (!value || value.length > 1200 || (key === 'hero_title' && value.length < 4)) return null
+    return { key, value }
   })
-  if (!parsed.success) return
-  for (const [key, value] of Object.entries(parsed.data)) {
-    db.insert(settings).values({ key, value }).onConflictDoUpdate({ target: settings.key, set: { value } }).run()
+  if (updates.some((update) => update === null)) return
+  for (const update of updates) {
+    if (!update) continue
+    db.insert(settings).values({ key: update.key, value: update.value }).onConflictDoUpdate({ target: settings.key, set: { value: update.value } }).run()
   }
   revalidatePath('/')
   revalidatePath('/admin')
@@ -140,6 +143,23 @@ export async function updateGalleryImage(formData: FormData) {
   db.update(galleryImages).set({ ...parsed.data, ...(imageData ? { image: imageData } : {}) }).where(eq(galleryImages.id, id)).run()
   revalidatePath('/')
   revalidatePath('/admin')
+}
+
+export async function updateMenuPrice(formData: FormData) {
+  if (!(await isAdmin())) redirect('/admin')
+  const parsed = z.object({
+    id: z.coerce.number().int().positive(),
+    price: z.coerce.number().int().min(0).max(1_000_000),
+  }).safeParse({
+    id: formData.get('id'),
+    price: formData.get('price'),
+  })
+  if (!parsed.success) return
+  const result = db.update(menuPrices).set({ price: parsed.data.price }).where(eq(menuPrices.id, parsed.data.id)).run()
+  if (!result.changes) return
+  revalidatePath('/')
+  revalidatePath('/admin')
+  redirect('/admin?priceSaved=1#price-management')
 }
 
 export async function updateBookingStatus(formData: FormData) {
