@@ -444,3 +444,24 @@ h1, h2, h3, p { margin-top: 0; }
 .booking-fields input:focus, .booking-fields select:focus, .booking-fields textarea:focus,
 .booking-status-form select:focus { outline-color: var(--gold); }
 .admin-shell { background: var(--background); }
+
+.instagram-feature { margin-top: 18px; margin-bottom: 18px; padding-top: 42px; padding-bottom: 42px; display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: clamp(32px, 7vw, 90px); background: var(--plum); color: var(--paper); }
+.instagram-visual { min-height: 400px; position: relative; display: block; overflow: hidden; background: var(--rose); }
+.instagram-image { object-fit: cover; transition: transform .6s ease; }
+.instagram-visual:hover .instagram-image { transform: scale(1.035); }
+.instagram-handle { position: absolute; right: 16px; bottom: 16px; padding: 9px 12px; background: var(--paper); color: var(--plum); font-size: 9px; letter-spacing: .12em; }
+.instagram-play { width: 54px; height: 54px; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; border: 1px solid var(--paper); border-radius: 50%; background: var(--plum); color: var(--paper); font-size: 20px; transform: translate(-50%, -50%); transition: transform .2s ease, background-color .2s ease; }
+.instagram-visual:hover .instagram-play { background: var(--gold); transform: translate(-50%, -50%) scale(1.08); }
+.instagram-copy { max-width: 440px; padding-right: 10px; }
+.instagram-copy .eyebrow { color: var(--rose); }
+.instagram-copy h2 { margin: 0 0 18px; color: var(--paper); font-family: var(--font-cormorant), Georgia, serif; font-size: clamp(44px, 5vw, 65px); font-weight: 500; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.instagram-copy h2 em { color: var(--rose); font-weight: 400; }
+.instagram-copy > p:not(.eyebrow) { max-width: 350px; margin-bottom: 24px; color: var(--paper); font-size: 13px; line-height: 1.75; }
+.instagram-copy .text-link { border-color: var(--rose); color: var(--paper); }
+.instagram-copy .text-link:hover { color: var(--rose); }
+@media (max-width: 680px) {
+  .instagram-feature { margin-top: 0; margin-bottom: 0; padding-top: 28px; padding-bottom: 42px; grid-template-columns: 1fr; gap: 28px; }
+  .instagram-visual { min-height: 300px; }
+  .instagram-copy { padding: 0; }
+  .instagram-copy h2 { font-size: 49px; }
+}
