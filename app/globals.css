@@ -187,8 +187,14 @@ h1, h2, h3, p { margin-top: 0; }
 .login-card > p:not(.eyebrow) { color: var(--muted); font-size: 12px; }
 .admin-form { display: flex; flex-direction: column; gap: 15px; }
 .admin-form label { display: flex; flex-direction: column; gap: 7px; color: var(--plum); font-size: 10px; font-weight: 600; letter-spacing: .04em; }
-.admin-form input { min-height: 43px; width: 100%; padding: 0 12px; border: 1px solid var(--border); border-radius: 0; background: var(--cream); color: var(--plum); font-size: 12px; outline: none; }
-.admin-form input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgb(100 128 92 / 18%); }
+.admin-form input, .admin-form textarea { min-height: 43px; width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 0; background: var(--cream); color: var(--plum); font: inherit; font-size: 12px; outline: none; }
+.admin-form textarea { min-height: 92px; resize: vertical; line-height: 1.6; }
+.admin-form input:focus, .admin-form textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgb(100 128 92 / 18%); }
+.copy-fieldset { min-width: 0; margin: 0; padding: 14px 0 0; display: flex; flex-direction: column; gap: 13px; border: 0; border-top: 1px solid var(--border); }
+.copy-fieldset legend { padding: 0 8px 0 0; color: var(--gold); font-family: var(--font-cormorant), Georgia, serif; font-size: 20px; }
+.copy-fieldset label { font-size: 10px; }
+.visitor-analytics .text-link { font-size: 11px; }
+.editable-copy-heading { white-space: pre-line; }
 .login-card .admin-form { margin-top: 23px; }
 .login-card .button { margin-top: 5px; }
 .back-link { display: inline-block; margin-top: 28px; color: var(--muted); font-size: 11px; }

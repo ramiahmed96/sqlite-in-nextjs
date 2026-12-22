@@ -9,6 +9,7 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { db } from '@/lib/db'
 import { adminUsers, bookingRequests, contactProfiles, galleryImages, loginAttempts, menuPrices, services, settings } from '@/lib/schema'
+import { siteCopyFields } from '@/lib/site-copy'
 
 const cookieName = 'aestheticali_session'
 const secret = () => {
@@ -70,15 +71,17 @@ export async function activateProfile(formData: FormData) {
 
 export async function updateSettings(formData: FormData) {
   if (!(await isAdmin())) redirect('/admin')
-  const parsed = z.object({
-    hero_title: z.string().trim().min(4).max(120),
-    announcement: z.string().trim().max(180),
-  }).safeParse({
-    hero_title: formData.get('hero_title'), announcement: formData.get('announcement'),
+  const updates = siteCopyFields.map(({ key }) => {
+    const rawValue = formData.get(key)
+    if (typeof rawValue !== 'string') return null
+    const value = rawValue.trim()
+    if (!value || value.length > 1200 || (key === 'hero_title' && value.length < 4)) return null
+    return { key, value }
   })
-  if (!parsed.success) return
-  for (const [key, value] of Object.entries(parsed.data)) {
-    db.insert(settings).values({ key, value }).onConflictDoUpdate({ target: settings.key, set: { value } }).run()
+  if (updates.some((update) => update === null)) return
+  for (const update of updates) {
+    if (!update) continue
+    db.insert(settings).values({ key: update.key, value: update.value }).onConflictDoUpdate({ target: settings.key, set: { value: update.value } }).run()
   }
   revalidatePath('/')
   revalidatePath('/admin')
